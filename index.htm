@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Array Manipulation with Input</h1>
+    Array e eded daxil edin :
+    <input type="number" id="input">
+    <button onclick="add()">Elave et</button>
+    <p id="array"></p>
+    <h1>Array Veziyyeti :</h1>
+    <button onclick="unshift()">Baslangicina Elave et (Unshift) </button>
+    <button onclick="shift()">Ilk elementi sil (Shift) </button>
+    <button onclick="pop()">Son elementi sil (Pop) </button>
+    <button onclick="push()">Sonuna elave et (Push) </button>
+    <button onclick="splice()">Splice </button>
+    <button onclick="slice()">Slice </button>
+    <h1>Emeliyytalarin Neticesi :</h1>
+    <p>Array neticesi :</p>
+    <p id="sonarray"></p>
+    <hr>
+    <hr>
+    <hr>
+    <h2 id="x"></h2>
+
+    <script>
+        let input = document.getElementById('input')
+        let array = document.getElementById('array')
+        let sonarray = document.getElementById('sonarray')
+        let x = document.getElementById('x')
+        let arr = []
+
+        function add() {
+            arr.push(input.value)
+            array.innerHTML = '[' + arr + ']'
+        }
+
+        function unshift() {
+            let eded = prompt('Arrayin evveline elave etmek ucun eded daxil edin')
+            arr.unshift(eded)
+            sonarray.innerHTML = '[' + arr + ']'
+        }
+
+        function shift() {
+            arr.shift()
+            sonarray.innerHTML = '[' + arr + ']'
+        }
+
+
+        function pop() {
+            arr.pop()
+            sonarray.innerHTML = '[' + arr + ']'
+        }
+
+        function push() {
+            let eded1 = prompt('Arrayin sonuna elave etmek ucun eded daxil edin')
+            arr.push(eded1)
+            sonarray.innerHTML = '[' + arr + ']'
+        }
+
+        function splice() {
+            let eded2 = prompt('Hansi indexden baslayaraq dəyişiklik etmek isteyirsiniz?')
+            let eded3 = prompt('Nece element silinsin?')
+            let eded4 = prompt('Yeni element elave etmek isteyirsinizse elave edin')
+            arr.splice(eded2, eded3, eded4)
+            sonarray.innerHTML = '[' + arr + ']'
+        }
+
+        function slice() {
+            let eded5 = prompt('Kopyalanacaq hissenin baslangic indexini elave edin:')
+            let eded6 = prompt('Kopyalanacaq hissenin son indexini elave edin:')
+            newarray = arr.slice(eded5, eded6)
+            sonarray.innerHTML = '[' + newarray + ']'
+        }
+
+
+
+
+
+        let sadeededler = []
+        for (let i = 2; i <= 100; i++) {
+            let count = 0
+
+            for (let j = 1; j <= i; j++) {
+                if (i % j === 0) {
+                    count++
+                }
+            }
+            if (count == 2) {
+                sadeededler.push(i)
+            }
+        }
+        x.innerHTML = '1 den 100-e kimi sade ededler: ' + '[' + sadeededler + ']'
+
+
+
+    </script>
+</body>
+
+</html>
